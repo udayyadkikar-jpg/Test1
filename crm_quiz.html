@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRM Interactive Quiz</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    padding:30px;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h1{
+    text-align:center;
+}
+.question{
+    margin-bottom:25px;
+}
+.options button{
+    display:block;
+    margin:6px 0;
+    padding:10px;
+    width:100%;
+    cursor:pointer;
+    border-radius:5px;
+    border:1px solid #ccc;
+    background:#fafafa;
+}
+.options button:hover{
+    background:#eee;
+}
+.feedback{
+    font-weight:bold;
+    margin-top:6px;
+}
+.correct{
+    color:green;
+}
+.wrong{
+    color:red;
+}
+#scoreBox{
+    margin-top:30px;
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Customer Relationship Management (CRM) Quiz</h1>
+<p><b>Instructions:</b> Click the correct option. Feedback will appear immediately.</p>
+
+<div id="quiz"></div>
+<div id="scoreBox"></div>
+
+</div>
+
+<script>
+
+const quizData = [
+{
+q:"1. What does CRM stand for?",
+options:["Customer Relationship Management","Customer Retention Model","Client Revenue Management","Customer Resource Method"],
+answer:0
+},
+{
+q:"2. The primary objective of CRM is to:",
+options:["Increase production","Build long‑term customer relationships","Reduce employee count","Focus only on advertising"],
+answer:1
+},
+{
+q:"3. Which of the following is a key benefit of CRM?",
+options:["Improved customer satisfaction","Higher raw material costs","Reduced product quality","Limited communication"],
+answer:0
+},
+{
+q:"4. CRM systems mainly help organizations to:",
+options:["Track and manage customer interactions","Control government policies","Reduce office space","Manage factories"],
+answer:0
+},
+{
+q:"5. Which CRM type focuses on automation of sales, marketing, and service processes?",
+options:["Operational CRM","Analytical CRM","Collaborative CRM","Strategic CRM"],
+answer:0
+},
+{
+q:"6. Analytical CRM focuses primarily on:",
+options:["Customer data analysis","Packaging design","Manufacturing systems","Transportation"],
+answer:0
+},
+{
+q:"7. Which company is widely known for CRM software solutions?",
+options:["Salesforce","Toyota","Nike","Intel"],
+answer:0
+},
+{
+q:"8. Customer Lifetime Value (CLV) refers to:",
+options:["Value of one purchase","Total profit from a customer during the relationship","Cost of acquiring a customer","Discount given to customers"],
+answer:1
+},
+{
+q:"9. CRM helps firms increase profitability mainly by:",
+options:["Customer acquisition and retention","Reducing product quality","Ignoring service complaints","Reducing marketing"],
+answer:0
+},
+{
+q:"10. Collaborative CRM focuses on:",
+options:["Sharing customer information across departments","Only financial analysis","Production planning","Inventory reduction"],
+answer:0
+}
+];
+
+let score = 0;
+let answered = 0;
+
+function loadQuiz(){
+
+const quiz = document.getElementById("quiz");
+
+quizData.forEach((item,index)=>{
+
+let div = document.createElement("div");
+div.className="question";
+
+let q = document.createElement("p");
+q.innerHTML = "<b>"+item.q+"</b>";
+div.appendChild(q);
+
+let optionsDiv = document.createElement("div");
+optionsDiv.className="options";
+
+item.options.forEach((opt,i)=>{
+
+let btn = document.createElement("button");
+btn.innerText = opt;
+
+btn.onclick = function(){
+
+if(btn.classList.contains("done")) return;
+
+let buttons = optionsDiv.querySelectorAll("button");
+buttons.forEach(b=>b.classList.add("done"));
+
+let feedback = document.createElement("div");
+feedback.className="feedback";
+
+if(i === item.answer){
+feedback.classList.add("correct");
+feedback.innerText="✔ Correct Answer";
+score++;
+}
+else{
+feedback.classList.add("wrong");
+feedback.innerText="✘ Wrong Answer | Correct Answer: " + item.options[item.answer];
+}
+
+div.appendChild(feedback);
+
+answered++;
+
+if(answered === quizData.length){
+document.getElementById("scoreBox").innerText = "Total Score: " + score + " / " + quizData.length;
+}
+
+}
+
+optionsDiv.appendChild(btn);
+
+});
+
+div.appendChild(optionsDiv);
+quiz.appendChild(div);
+
+});
+
+}
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>
